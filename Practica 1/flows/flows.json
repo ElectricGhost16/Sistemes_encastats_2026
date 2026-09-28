@@ -1,0 +1,1 @@
+[{"id":"50afb9fed2f77a83","type":"function","z":"929dcff739fb606c","name":"function 2","func":"msg.payload = new Date().toISOString() + \" - \" + msg.payload;\nreturn msg;","outputs":1,"timeout":0,"noerr":0,"initialize":"","finalize":"","libs":[],"x":420,"y":360,"wires":[["c1ab796fe9ca744d"]]}]
