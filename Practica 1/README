@@ -1,13 +1,10 @@
 P1 · Muntatge de l'entorn
 
-Primera pràctica: posada en marxa del banc de treball. Sense resoldre cap problema d'enginyeria encara, deixa els dos ordinadors del curs vius i versionats.
-
-Maquinari: Raspberry Pi (gateway) + M5Stack AtomS3R (node), LED al G5, DHT22 (mòdul 3 pins) al G6, polsador integrat (BtnA).
+Material utilitzat: Raspberry Pi (gateway) + M5Stack AtomS3R (node), LED al G5, DHT22 (mòdul 3 pins) al G6, polsador integrat (BtnA).
 
 Fet:
 
-Raspberry Pi accessible per SSH amb clau pública, IP fixa.
+Raspberry Pi accessible per SSH.
 Node-RED instal·lat com a servei (nodered.service), flux exportat a flows/.
-Firmware de l'ESP32: LED intermitent amb cadència lenta/ràpida commutada pel polsador (antirebot per programari), lectura de temperatura i humitat amb el DHT22, i estat mostrat a la pantalla sense pampallugues.
+Firmware de l'ESP32: LED intermitent amb cadència lenta/ràpida commutada pel polsador, lectura de temperatura i humitat amb el DHT22, i estat mostrat a la pantalla.
 
-Detalls: veure P1_entorn/ i l'informe a P1_entorn/docs/.
