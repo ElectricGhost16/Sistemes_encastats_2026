@@ -13,8 +13,8 @@ const unsigned long slowIntervalMs = 1000;    // cadència lenta del LED
 const unsigned long fastIntervalMs = 250;     // cadència ràpida del LED
 const unsigned long reportIntervalMs = 1000;  // informe d'estat pel sèrie
 const unsigned long debounceMs = 50;          // temps antirebot del polsador
-const unsigned long dhtIntervalMs = 2000;     // lectura del DHT22 (mínim 2000 ms)
-
+const unsigned long dhtIntervalMs = 2000;     // lectura del DHT22 (mínim 2000 ms o 500 ms)
+//const unsigned long dhtIntervalMs = 500; 
 // ---------- Proves del DHT22 ----------
 const int samplesPerBatch = 100;  // lectures per calcular la taxa de fallades
 const bool forceRead = false;     // true = obliga a llegir el sensor físicament
