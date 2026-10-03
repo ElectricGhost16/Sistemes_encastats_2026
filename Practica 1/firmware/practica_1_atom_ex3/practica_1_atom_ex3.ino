@@ -2,7 +2,7 @@
 #include <M5Unified.h>
 
 // ---------- Pins ----------
-const int ledPin = 5;//es el pin G6  // LED extern de 5 mm + resistència de 220 ohm
+const int ledPin = 5;//es el pin G5 // LED extern de 5 mm + resistència de 220 ohm
 
 // ---------- Temporitzacions (ms) ----------
 const unsigned long slowIntervalMs = 1000;   // cadència lenta
