@@ -1,4 +1,4 @@
-Sistemes Encastats · UVic-UCC · Grau en Enginyeria Mecatrònica i GMAV · curs 2026-27
+Sistemes Encastats · UVic-UCC · Grau en Enginyeria Mecatrònica · curs 2026-27
 
 **Pràctica P1 · Muntatge de l'entorn de treball**
 
