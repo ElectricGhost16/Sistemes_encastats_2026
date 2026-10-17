@@ -4,3 +4,4 @@ Repositori general de l'assignatura. Cada pràctica té la seva pròpia carpeta 
 
 Pràctiques:
 - P1 · Muntatge de l'entorn
+- P2 · Configuració de l'ESP32
