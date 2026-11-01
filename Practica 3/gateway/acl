@@ -1,0 +1,24 @@
+user node01
+topic write pkm/node01/estat
+topic write pkm/node01/telemetria/#
+topic write pkm/node01/config/ack
+topic write pkm/node01/config/llindars/ack
+topic write pkm/node01/transmissio/estat
+topic write pkm/node01/alarma/#
+topic read pkm/node01/config/set
+topic read pkm/node01/config/llindars/set
+topic read pkm/node01/cmd/transmissio
+
+user nodered
+topic read pkm/node01/estat
+topic read pkm/node01/telemetria/#
+topic read pkm/node01/config/ack
+topic read pkm/node01/config/llindars/ack
+topic read pkm/node01/transmissio/estat
+topic read pkm/node01/alarma/#
+topic write pkm/node01/config/set
+topic write pkm/node01/config/llindars/set
+topic write pkm/node01/cmd/transmissio
+
+user explorer
+topic read pkm/#
