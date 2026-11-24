@@ -6,3 +6,4 @@ Pràctiques:
 - P1 · Muntatge de l'entorn
 - P2 · Configuració de l'ESP32
 - P3 · MQTT, telemetria i comandament
+- P4 · Emmagatzematge i visualització
