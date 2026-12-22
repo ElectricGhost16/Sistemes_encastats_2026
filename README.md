@@ -7,3 +7,5 @@ Pràctiques:
 - P2 · Configuració de l'ESP32
 - P3 · MQTT, telemetria i comandament
 - P4 · Emmagatzematge i visualització
+- P5 · Regles, alarmes i núvol
+- P6 · Projecte lliure · Cambres de la fleca
