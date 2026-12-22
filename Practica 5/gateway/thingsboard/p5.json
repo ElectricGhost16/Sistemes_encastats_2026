@@ -1,0 +1,2203 @@
+{
+  "title": "P5",
+  "name": "P5",
+  "image": null,
+  "mobileHide": false,
+  "mobileOrder": null,
+  "configuration": {
+    "entityAliases": {
+      "9e231131-17b0-49c6-923c-10f25e0daa6f": {
+        "id": "9e231131-17b0-49c6-923c-10f25e0daa6f",
+        "alias": "Dispositiu",
+        "filter": {
+          "resolveMultiple": false,
+          "deviceTypes": [
+            "DHT22"
+          ],
+          "type": "deviceType"
+        }
+      },
+      "43e5b6fa-28e8-481f-acfb-e1937f5511eb": {
+        "id": "43e5b6fa-28e8-481f-acfb-e1937f5511eb",
+        "alias": "Tots",
+        "filter": {
+          "resolveMultiple": true,
+          "deviceTypes": [
+            "DHT22"
+          ],
+          "type": "deviceType"
+        }
+      },
+      "0ef69912-2a93-43f8-af2e-9f8e89f5a604": {
+        "id": "0ef69912-2a93-43f8-af2e-9f8e89f5a604",
+        "alias": "Node real",
+        "filter": {
+          "resolveMultiple": false,
+          "singleEntity": {
+            "entityType": "DEVICE",
+            "id": "62fe4730-ec01-11f1-bf0c-b971e756f4e3"
+          },
+          "type": "singleEntity"
+        }
+      }
+    },
+    "filters": {},
+    "widgets": {
+      "b05b1583-612f-4fbb-8b7a-be5cc4a9c18e": {
+        "id": "b05b1583-612f-4fbb-8b7a-be5cc4a9c18e",
+        "type": "latest",
+        "typeFullFqn": "system.cards.value_card",
+        "config": {
+          "title": "Temperatura",
+          "showTitle": false,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "9e231131-17b0-49c6-923c-10f25e0daa6f",
+              "dataKeys": [
+                {
+                  "name": "temperature",
+                  "type": "timeseries",
+                  "label": "Temperatura",
+                  "color": "#2196f3",
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "enableFullscreen": false,
+          "settings": {
+            "layout": "square",
+            "showLabel": true,
+            "showIcon": true,
+            "showDate": false,
+            "icon": "thermostat",
+            "iconSize": 24,
+            "iconSizeUnit": "px",
+            "iconColor": {
+              "type": "constant",
+              "color": "var(--tb-primary-500)"
+            },
+            "valueColor": {
+              "type": "function",
+              "color": "rgba(0, 0, 0, 0.87)",
+              "colorFunction": "var t = Number(value); return t < 30 ? '#4CAF50' : t <= 35 ? '#FF9800' : '#F44336';"
+            },
+            "autoScale": true,
+            "labelFont": {
+              "size": 24,
+              "sizeUnit": "px",
+              "family": "Roboto",
+              "weight": "500",
+              "style": "normal",
+              "lineHeight": "1.5"
+            },
+            "labelColor": {
+              "type": "constant",
+              "color": "rgba(0, 0, 0, 0.87)",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "valueFont": {
+              "family": "Roboto",
+              "size": 52,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "500",
+              "lineHeight": "100%"
+            },
+            "dateFormat": {
+              "format": null,
+              "lastUpdateAgo": true,
+              "custom": false,
+              "auto": false
+            },
+            "dateFont": {
+              "family": "Roboto",
+              "size": 12,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "500",
+              "lineHeight": "1.33"
+            },
+            "dateColor": {
+              "type": "constant",
+              "color": "rgba(0, 0, 0, 0.38)",
+              "colorFunction": "var temperature = value;\nif (typeof temperature !== undefined) {\n  var percent = (temperature + 60)/120 * 100;\n  return tinycolor.mix('blue', 'red', percent).toHexString();\n}\nreturn 'blue';"
+            },
+            "background": {
+              "type": "color",
+              "color": "#fff",
+              "overlay": {
+                "enabled": false,
+                "color": "rgba(255,255,255,0.72)",
+                "blur": 3
+              }
+            },
+            "padding": ""
+          },
+          "units": "°C",
+          "decimals": 1,
+          "enableDataExport": false,
+          "actions": {}
+        },
+        "sizeX": 5,
+        "sizeY": 3
+      },
+      "23d63687-750b-4bac-a458-dda77364a626": {
+        "id": "23d63687-750b-4bac-a458-dda77364a626",
+        "type": "latest",
+        "typeFullFqn": "system.cards.value_card",
+        "config": {
+          "title": "Humitat",
+          "showTitle": false,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "9e231131-17b0-49c6-923c-10f25e0daa6f",
+              "dataKeys": [
+                {
+                  "name": "humidity",
+                  "type": "timeseries",
+                  "label": "Humitat",
+                  "color": "#2196f3",
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "enableFullscreen": false,
+          "settings": {
+            "layout": "square",
+            "showLabel": true,
+            "showIcon": true,
+            "showDate": false,
+            "icon": "opacity",
+            "iconSize": 24,
+            "iconSizeUnit": "px",
+            "iconColor": {
+              "type": "constant",
+              "color": "var(--tb-primary-500)"
+            },
+            "valueColor": {
+              "type": "constant",
+              "color": "#0288D1"
+            }
+          },
+          "units": "%",
+          "decimals": 1,
+          "enableDataExport": false
+        },
+        "sizeX": 5,
+        "sizeY": 3
+      },
+      "5a8b8bad-0713-48bc-a4f5-8bc09188b300": {
+        "id": "5a8b8bad-0713-48bc-a4f5-8bc09188b300",
+        "type": "latest",
+        "typeFullFqn": "system.cards.value_card",
+        "config": {
+          "title": "Estat d'alarma Temperatura",
+          "showTitle": false,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "9e231131-17b0-49c6-923c-10f25e0daa6f",
+              "dataKeys": [
+                {
+                  "name": "alarma_temperatura",
+                  "type": "timeseries",
+                  "label": "Estat d'alarma Temperatura",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "usePostProcessing": true,
+                  "postFuncBody": "return (value == 1 || value === '1') ? 'ALARMA' : 'Normal';"
+                }
+              ]
+            }
+          ],
+          "enableFullscreen": false,
+          "settings": {
+            "layout": "square",
+            "showLabel": true,
+            "showIcon": true,
+            "showDate": false,
+            "icon": "warning",
+            "iconSize": 24,
+            "iconSizeUnit": "px",
+            "iconColor": {
+              "type": "function",
+              "color": "var(--tb-primary-500)",
+              "colorFunction": "return (String(value).toLowerCase().includes('alarm') || value == 1 || value === true) ? '#F44336' : '#4CAF50';"
+            },
+            "valueColor": {
+              "type": "function",
+              "color": "rgba(0, 0, 0, 0.87)",
+              "colorFunction": "return (String(value).toLowerCase().includes('alarm') || value == 1 || value === true) ? '#F44336' : '#4CAF50';"
+            }
+          },
+          "enableDataExport": false
+        },
+        "sizeX": 5,
+        "sizeY": 3
+      },
+      "b97e2218-9363-427f-8f7f-8a26148c13dc": {
+        "id": "b97e2218-9363-427f-8f7f-8a26148c13dc",
+        "type": "latest",
+        "typeFullFqn": "system.cards.value_card",
+        "config": {
+          "title": "Connexió",
+          "showTitle": false,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "9e231131-17b0-49c6-923c-10f25e0daa6f",
+              "dataKeys": [
+                {
+                  "name": "estat",
+                  "type": "attribute",
+                  "label": "Connexió",
+                  "color": "#2196f3",
+                  "settings": {}
+                }
+              ]
+            }
+          ],
+          "enableFullscreen": false,
+          "settings": {
+            "layout": "square",
+            "showLabel": true,
+            "showIcon": true,
+            "showDate": false,
+            "icon": "wifi",
+            "iconSize": 24,
+            "iconSizeUnit": "px",
+            "iconColor": {
+              "type": "constant",
+              "color": "var(--tb-primary-500)"
+            },
+            "valueColor": {
+              "type": "function",
+              "color": "rgba(0, 0, 0, 0.87)",
+              "colorFunction": "return value === 'online' ? '#4CAF50' : '#F44336';"
+            }
+          },
+          "enableDataExport": false
+        },
+        "sizeX": 4,
+        "sizeY": 3
+      },
+      "a065f180-17e4-4973-9420-1e804716470e": {
+        "id": "a065f180-17e4-4973-9420-1e804716470e",
+        "type": "timeseries",
+        "typeFullFqn": "system.time_series_chart",
+        "config": {
+          "title": "Evolució temporal",
+          "showTitle": true,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "9e231131-17b0-49c6-923c-10f25e0daa6f",
+              "dataKeys": [
+                {
+                  "name": "temperature",
+                  "type": "timeseries",
+                  "label": "Temperatura",
+                  "color": "#F44336",
+                  "settings": {
+                    "yAxisId": "default",
+                    "lineSettings": {
+                      "smooth": true
+                    }
+                  },
+                  "units": "°C",
+                  "decimals": 1
+                },
+                {
+                  "name": "humidity",
+                  "type": "timeseries",
+                  "label": "Humitat",
+                  "color": "#2196F3",
+                  "settings": {
+                    "yAxisId": "hum",
+                    "lineSettings": {
+                      "smooth": true
+                    }
+                  },
+                  "units": "%",
+                  "decimals": 1
+                }
+              ]
+            }
+          ],
+          "useDashboardTimewindow": false,
+          "timewindow": {
+            "selectedTab": 0,
+            "realtime": {
+              "realtimeType": 0,
+              "interval": 10000,
+              "timewindowMs": 3600000,
+              "advancedParams": {
+                "lastAggIntervalsConfig": {
+                  "3600000": {
+                    "defaultAggInterval": 10000
+                  },
+                  "21600000": {
+                    "defaultAggInterval": 60000
+                  },
+                  "86400000": {
+                    "defaultAggInterval": 300000
+                  },
+                  "604800000": {
+                    "defaultAggInterval": 1800000
+                  }
+                }
+              }
+            },
+            "aggregation": {
+              "type": "AVG"
+            }
+          },
+          "settings": {
+            "dataZoom": false,
+            "showLegend": true,
+            "legendConfig": {
+              "direction": "column",
+              "position": "top",
+              "sortDataKeys": false,
+              "showMin": false,
+              "showMax": false,
+              "showAvg": true,
+              "showTotal": false,
+              "showLatest": true,
+              "valueFormat": null
+            },
+            "yAxes": {
+              "default": {
+                "units": "°C",
+                "decimals": 1,
+                "show": true,
+                "label": "Temperatura",
+                "labelFont": {
+                  "family": "Roboto",
+                  "size": 12,
+                  "sizeUnit": "px",
+                  "style": "normal",
+                  "weight": "600",
+                  "lineHeight": "1"
+                },
+                "labelColor": "rgba(0, 0, 0, 0.54)",
+                "position": "left",
+                "showTickLabels": true,
+                "tickLabelFont": {
+                  "family": "Roboto",
+                  "size": 12,
+                  "sizeUnit": "px",
+                  "style": "normal",
+                  "weight": "400",
+                  "lineHeight": "1"
+                },
+                "tickLabelColor": "rgba(0, 0, 0, 0.54)",
+                "ticksFormatter": null,
+                "showTicks": true,
+                "ticksColor": "rgba(0, 0, 0, 0.54)",
+                "showLine": true,
+                "lineColor": "rgba(0, 0, 0, 0.54)",
+                "showSplitLines": true,
+                "splitLinesColor": "rgba(0, 0, 0, 0.12)",
+                "id": "default",
+                "order": 0,
+                "min": {
+                  "type": "constant",
+                  "value": null,
+                  "entityAlias": null
+                },
+                "max": {
+                  "type": "constant",
+                  "value": null,
+                  "entityAlias": null
+                }
+              },
+              "hum": {
+                "id": "hum",
+                "order": 1,
+                "position": "right",
+                "show": true,
+                "label": "Humitat",
+                "units": "%",
+                "decimals": 0,
+                "min": {
+                  "type": "constant",
+                  "value": null,
+                  "entityAlias": null
+                },
+                "max": {
+                  "type": "constant",
+                  "value": 100,
+                  "entityAlias": null
+                }
+              }
+            },
+            "comparisonEnabled": false,
+            "timeForComparison": "previousInterval",
+            "comparisonCustomIntervalValue": 7200000,
+            "comparisonXAxis": {
+              "show": true,
+              "label": "",
+              "labelFont": {
+                "family": "Roboto",
+                "size": 12,
+                "sizeUnit": "px",
+                "style": "normal",
+                "weight": "600",
+                "lineHeight": "1"
+              },
+              "labelColor": "rgba(0, 0, 0, 0.54)",
+              "position": "top",
+              "showTickLabels": true,
+              "tickLabelFont": {
+                "family": "Roboto",
+                "size": 10,
+                "sizeUnit": "px",
+                "style": "normal",
+                "weight": "400",
+                "lineHeight": "1"
+              },
+              "tickLabelColor": "rgba(0, 0, 0, 0.54)",
+              "ticksFormat": {},
+              "showTicks": true,
+              "ticksColor": "rgba(0, 0, 0, 0.54)",
+              "showLine": true,
+              "lineColor": "rgba(0, 0, 0, 0.54)",
+              "showSplitLines": true,
+              "splitLinesColor": "rgba(0, 0, 0, 0.12)"
+            },
+            "thresholds": [],
+            "dataZoomUpdateTimewindow": false,
+            "stack": false,
+            "grid": {
+              "show": false,
+              "backgroundColor": null,
+              "borderWidth": 1,
+              "borderColor": "#ccc"
+            },
+            "xAxis": {
+              "show": true,
+              "label": "",
+              "labelFont": {
+                "family": "Roboto",
+                "size": 12,
+                "sizeUnit": "px",
+                "style": "normal",
+                "weight": "600",
+                "lineHeight": "1"
+              },
+              "labelColor": "rgba(0, 0, 0, 0.54)",
+              "position": "bottom",
+              "showTickLabels": true,
+              "tickLabelFont": {
+                "family": "Roboto",
+                "size": 10,
+                "sizeUnit": "px",
+                "style": "normal",
+                "weight": "400",
+                "lineHeight": "1"
+              },
+              "tickLabelColor": "rgba(0, 0, 0, 0.54)",
+              "ticksFormat": {},
+              "showTicks": true,
+              "ticksColor": "rgba(0, 0, 0, 0.54)",
+              "showLine": true,
+              "lineColor": "rgba(0, 0, 0, 0.54)",
+              "showSplitLines": true,
+              "splitLinesColor": "rgba(0, 0, 0, 0.12)"
+            },
+            "noAggregationBarWidthSettings": {
+              "strategy": "group",
+              "groupWidth": {
+                "relative": true,
+                "relativeWidth": 2,
+                "absoluteWidth": 1000
+              },
+              "barWidth": {
+                "relative": true,
+                "relativeWidth": 2,
+                "absoluteWidth": 1000
+              }
+            },
+            "legendColumnTitleFont": {
+              "family": "Roboto",
+              "size": 12,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "16px"
+            },
+            "legendColumnTitleColor": "rgba(0, 0, 0, 0.38)",
+            "legendLabelFont": {
+              "family": "Roboto",
+              "size": 12,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "16px"
+            },
+            "legendLabelColor": "rgba(0, 0, 0, 0.76)",
+            "legendValueFont": {
+              "family": "Roboto",
+              "size": 12,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "500",
+              "lineHeight": "16px"
+            },
+            "legendValueColor": "rgba(0, 0, 0, 0.87)",
+            "showTooltip": true,
+            "tooltipTrigger": "axis",
+            "tooltipLabelFont": {
+              "family": "Roboto",
+              "size": 12,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "16px"
+            },
+            "tooltipLabelColor": "rgba(0, 0, 0, 0.76)",
+            "tooltipValueFont": {
+              "family": "Roboto",
+              "size": 12,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "500",
+              "lineHeight": "16px"
+            },
+            "tooltipValueColor": "rgba(0, 0, 0, 0.76)",
+            "tooltipShowDate": true,
+            "tooltipDateFormat": {
+              "format": null,
+              "lastUpdateAgo": false,
+              "custom": false,
+              "auto": true,
+              "autoDateFormatSettings": {}
+            },
+            "tooltipDateFont": {
+              "family": "Roboto",
+              "size": 11,
+              "sizeUnit": "px",
+              "style": "normal",
+              "weight": "400",
+              "lineHeight": "16px"
+            },
+            "tooltipDateColor": "rgba(0, 0, 0, 0.76)",
+            "tooltipDateInterval": true,
+            "tooltipHideZeroValues": null,
+            "tooltipStackedShowTotal": false,
+            "tooltipBackgroundColor": "rgba(255, 255, 255, 0.76)",
+            "tooltipBackgroundBlur": 4,
+            "animation": {
+              "animation": true,
+              "animationThreshold": 2000,
+              "animationDuration": 500,
+              "animationEasing": "cubicOut",
+              "animationDelay": 0,
+              "animationDurationUpdate": 300,
+              "animationEasingUpdate": "cubicOut",
+              "animationDelayUpdate": 0
+            },
+            "background": {
+              "type": "color",
+              "color": "#fff",
+              "overlay": {
+                "enabled": false,
+                "color": "rgba(255,255,255,0.72)",
+                "blur": 3
+              }
+            },
+            "padding": "12px"
+          },
+          "displayTimewindow": true,
+          "enableDataExport": true,
+          "tbAiTimeRanges": [
+            "3600000",
+            "21600000",
+            "86400000",
+            "604800000"
+          ],
+          "timewindowStyle": {
+            "showIcon": true,
+            "icon": "date_range",
+            "iconSize": "16px",
+            "iconPosition": "left",
+            "displayTypePrefix": false
+          },
+          "titleColor": null,
+          "showTitleIcon": null,
+          "iconSize": "0px",
+          "titleIcon": null,
+          "iconColor": null,
+          "enableFullscreen": true,
+          "actions": {}
+        },
+        "sizeX": 13,
+        "sizeY": 7
+      },
+      "82f20ce1-828e-4fbc-b1ae-7eae50673eaa": {
+        "id": "82f20ce1-828e-4fbc-b1ae-7eae50673eaa",
+        "type": "latest",
+        "typeFullFqn": "system.cards.entities_table",
+        "config": {
+          "title": "Estat d'alarma per dispositiu",
+          "showTitle": true,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "43e5b6fa-28e8-481f-acfb-e1937f5511eb",
+              "dataKeys": [
+                {
+                  "name": "ubicacio",
+                  "type": "attribute",
+                  "label": "Ubicació",
+                  "color": "#2196f3",
+                  "settings": {
+                    "columnWidth": "110px"
+                  }
+                },
+                {
+                  "name": "name",
+                  "type": "entityField",
+                  "label": "Dispositiu",
+                  "color": "#4caf50",
+                  "settings": {
+                    "columnWidth": "100px"
+                  }
+                },
+                {
+                  "name": "temperature",
+                  "type": "timeseries",
+                  "label": "Temperatura",
+                  "color": "#f44336",
+                  "settings": {
+                    "columnWidth": "95px",
+                    "tbAiAlign": "right"
+                  },
+                  "units": "°C",
+                  "decimals": 1
+                },
+                {
+                  "name": "alarma_temperatura",
+                  "type": "timeseries",
+                  "label": "Alarma Temp.",
+                  "color": "#ffc107",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "const a = value == 1 || value === '1'; const c = a ? '#D12730' : '#2E7D32'; return `<span style=\"padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; color: ${c}; background: color-mix(in srgb, ${c} 14%, transparent);\">${a ? 'ALARMA' : 'Normal'}</span>`;",
+                    "columnWidth": "110px"
+                  }
+                },
+                {
+                  "name": "alarma_humitat",
+                  "type": "timeseries",
+                  "label": "Alarma Hum.",
+                  "color": "#9c27b0",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "const a = value == 1 || value === '1'; const c = a ? '#D12730' : '#2E7D32'; return `<span style=\"padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 600; color: ${c}; background: color-mix(in srgb, ${c} 14%, transparent);\">${a ? 'ALARMA' : 'Normal'}</span>`;",
+                    "columnWidth": "110px"
+                  }
+                },
+                {
+                  "name": "estat",
+                  "type": "attribute",
+                  "label": "Connexió",
+                  "color": "#9c27b0",
+                  "settings": {
+                    "useCellContentFunction": true,
+                    "cellContentFunction": "const on = value === 'online'; const c = on ? '#2E7D32' : '#D12730'; return `<span style=\"padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: 500; color: ${c}; background: color-mix(in srgb, ${c} 14%, transparent);\">${value || 'offline'}</span>`;",
+                    "columnWidth": "95px"
+                  }
+                }
+              ]
+            }
+          ],
+          "enableFullscreen": false,
+          "settings": {
+            "enableSearch": true,
+            "displayPagination": true,
+            "defaultPageSize": 10,
+            "displayEntityName": false,
+            "displayEntityLabel": false,
+            "displayEntityType": false,
+            "pageStepIncrement": 10,
+            "pageStepCount": 3,
+            "defaultSortOrder": "Dispositiu"
+          },
+          "actions": {
+            "rowClick": [
+              {
+                "id": "2106c8b2-a90b-4793-a483-621828d776f1",
+                "name": "Open details",
+                "icon": "open_in_new",
+                "type": "openDashboardState",
+                "targetDashboardStateId": "default",
+                "setEntityId": true
+              }
+            ]
+          },
+          "widgetCss": "/* tb-ai-align:start */\n.mat-mdc-cell.mat-column-def2 { text-align: right; }\n.mat-mdc-header-cell.mat-column-def2 .mat-sort-header-container { flex-direction: row-reverse; }\n/* tb-ai-align:end */",
+          "enableDataExport": true
+        },
+        "sizeX": 11,
+        "sizeY": 7
+      },
+      "c5aefd3f-b2f1-4649-9dfd-9adefad2a171": {
+        "id": "c5aefd3f-b2f1-4649-9dfd-9adefad2a171",
+        "type": "timeseries",
+        "typeFullFqn": "system.time_series_chart",
+        "config": {
+          "title": "Disponibilitat del node",
+          "showTitle": true,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "9e231131-17b0-49c6-923c-10f25e0daa6f",
+              "dataKeys": [
+                {
+                  "name": "temperature",
+                  "type": "timeseries",
+                  "label": "Temperatura",
+                  "color": "#2196f3",
+                  "settings": {
+                    "type": "line"
+                  },
+                  "units": "°C",
+                  "decimals": 1
+                }
+              ]
+            }
+          ],
+          "useDashboardTimewindow": false,
+          "timewindow": {
+            "selectedTab": 0,
+            "realtime": {
+              "interval": 300000,
+              "timewindowMs": 86400000,
+              "advancedParams": {
+                "lastAggIntervalsConfig": {
+                  "86400000": {
+                    "defaultAggInterval": 300000
+                  },
+                  "604800000": {
+                    "defaultAggInterval": 1800000
+                  }
+                }
+              },
+              "realtimeType": 0
+            },
+            "aggregation": {
+              "type": "AVG",
+              "limit": 25000
+            }
+          },
+          "settings": {
+            "dataZoom": false,
+            "showLegend": false
+          },
+          "displayTimewindow": true,
+          "enableDataExport": true,
+          "tbAiTimeRanges": [
+            "86400000",
+            "604800000"
+          ],
+          "timewindowStyle": {
+            "showIcon": true,
+            "icon": "date_range",
+            "iconSize": "16px",
+            "iconPosition": "left",
+            "displayTypePrefix": false
+          }
+        },
+        "sizeX": 24,
+        "sizeY": 7
+      },
+      "1b5a4ad8-1290-4bad-a09d-1daffa6f8caa": {
+        "id": "1b5a4ad8-1290-4bad-a09d-1daffa6f8caa",
+        "type": "latest",
+        "typeFullFqn": "system.map",
+        "config": {
+          "title": "Ubicació",
+          "showTitle": true,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "datasources": [],
+          "enableFullscreen": false,
+          "settings": {
+            "mapType": "geoMap",
+            "layers": [
+              {
+                "label": "{i18n:widgets.maps.layer.roadmap}",
+                "provider": "openfreemap",
+                "layerType": "bright"
+              },
+              {
+                "label": "{i18n:widgets.maps.layer.satellite}",
+                "provider": "openstreet",
+                "layerType": "Esri.WorldImagery"
+              },
+              {
+                "label": "{i18n:widgets.maps.layer.hybrid}",
+                "provider": "openstreet",
+                "layerType": "Esri.WorldImagery",
+                "referenceLayer": "openstreetmap_hybrid"
+              }
+            ],
+            "markers": [
+              {
+                "dsType": "entity",
+                "dsEntityAliasId": "43e5b6fa-28e8-481f-acfb-e1937f5511eb",
+                "xKey": {
+                  "name": "latitude",
+                  "type": "attribute",
+                  "label": "latitude",
+                  "settings": {}
+                },
+                "yKey": {
+                  "name": "longitude",
+                  "type": "attribute",
+                  "label": "longitude",
+                  "settings": {}
+                },
+                "markerType": "icon",
+                "markerIcon": {
+                  "icon": "place",
+                  "color": {
+                    "type": "function",
+                    "color": "#307FE5",
+                    "colorFunction": "return Number(data.alarma_temperatura) === 1 ? '#F44336' : '#4CAF50';"
+                  }
+                },
+                "click": {
+                  "type": "doNothing"
+                },
+                "label": {
+                  "show": true,
+                  "type": "pattern",
+                  "pattern": "${ubicacio}"
+                },
+                "additionalDataKeys": [
+                  {
+                    "name": "ubicacio",
+                    "type": "attribute",
+                    "label": "ubicacio",
+                    "settings": {}
+                  },
+                  {
+                    "name": "temperature",
+                    "type": "timeseries",
+                    "label": "temperature",
+                    "settings": {}
+                  },
+                  {
+                    "name": "humidity",
+                    "type": "timeseries",
+                    "label": "humidity",
+                    "settings": {}
+                  },
+                  {
+                    "name": "alarma_temperatura",
+                    "type": "timeseries",
+                    "label": "alarma_temperatura",
+                    "settings": {}
+                  }
+                ],
+                "tooltip": {
+                  "show": true,
+                  "type": "pattern",
+                  "pattern": "<b>${ubicacio}</b> (${entityName})<br/>Temperatura: ${temperature:1} °C<br/>Humitat: ${humidity:1} %",
+                  "trigger": "click"
+                }
+              }
+            ],
+            "polygons": [],
+            "circles": [],
+            "mapActionButtons": [],
+            "fitMapBounds": true
+          },
+          "enableDataExport": false
+        },
+        "sizeX": 24,
+        "sizeY": 8
+      },
+      "0cf94823-8cb8-43e1-87eb-4616fac7f30a": {
+        "id": "0cf94823-8cb8-43e1-87eb-4616fac7f30a",
+        "type": "alarm",
+        "typeFullFqn": "system.alarm_widgets.alarms_table",
+        "config": {
+          "title": "Alarmes (reconèixer / esborrar)",
+          "showTitle": true,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "alarmSource": {
+            "type": "entity",
+            "entityAliasId": "43e5b6fa-28e8-481f-acfb-e1937f5511eb",
+            "dataKeys": [
+              {
+                "name": "createdTime",
+                "type": "alarm",
+                "label": "Data i hora",
+                "color": "#2196f3",
+                "settings": {}
+              },
+              {
+                "name": "originator",
+                "type": "alarm",
+                "label": "Dispositiu",
+                "color": "#4caf50",
+                "settings": {}
+              },
+              {
+                "name": "type",
+                "type": "alarm",
+                "label": "Tipus",
+                "color": "#f44336",
+                "settings": {}
+              },
+              {
+                "name": "severity",
+                "type": "alarm",
+                "label": "Gravetat",
+                "color": "#ffc107",
+                "settings": {}
+              },
+              {
+                "name": "status",
+                "type": "alarm",
+                "label": "Estat",
+                "color": "#9c27b0",
+                "settings": {}
+              }
+            ]
+          },
+          "alarmFilterConfig": {
+            "searchPropagatedAlarms": true,
+            "statusList": [
+              "ACTIVE",
+              "CLEARED"
+            ]
+          },
+          "alarmsPollingInterval": 5,
+          "useDashboardTimewindow": false,
+          "timewindow": {
+            "selectedTab": 0,
+            "realtime": {
+              "interval": 300000,
+              "timewindowMs": 86400000,
+              "advancedParams": {
+                "lastAggIntervalsConfig": {
+                  "86400000": {
+                    "defaultAggInterval": 300000
+                  },
+                  "604800000": {
+                    "defaultAggInterval": 1800000
+                  },
+                  "2592000000": {
+                    "defaultAggInterval": 7200000
+                  }
+                }
+              },
+              "realtimeType": 0
+            },
+            "aggregation": {
+              "type": "NONE",
+              "limit": 25000
+            }
+          },
+          "settings": {
+            "defaultPageSize": 10,
+            "pageStepIncrement": 10,
+            "pageStepCount": 3,
+            "allowAcknowledgment": true,
+            "allowClear": true,
+            "displayDetails": true,
+            "enableSelection": true,
+            "enableFilter": true,
+            "enableStatusFilter": true,
+            "displayActivity": true
+          },
+          "displayTimewindow": true,
+          "enableDataExport": true,
+          "tbAiTimeRanges": [
+            "86400000",
+            "604800000",
+            "2592000000"
+          ],
+          "timewindowStyle": {
+            "showIcon": true,
+            "icon": "date_range",
+            "iconSize": "16px",
+            "iconPosition": "left",
+            "displayTypePrefix": false
+          },
+          "datasources": []
+        },
+        "sizeX": 24,
+        "sizeY": 7
+      },
+      "0dfa7fc3-2ef0-415e-ba66-b45c3a533cbb": {
+        "id": "0dfa7fc3-2ef0-415e-ba66-b45c3a533cbb",
+        "type": "rpc",
+        "typeFullFqn": "system.slider",
+        "config": {
+          "title": "Període d'enviament (s)",
+          "showTitle": true,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "padding": "0px",
+          "datasources": [],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "0ef69912-2a93-43f8-af2e-9f8e89f5a604"
+          },
+          "enableFullscreen": false,
+          "settings": {
+            "initialState": {
+              "action": "EXECUTE_RPC",
+              "defaultValue": 1,
+              "executeRpc": {
+                "method": "getPeriode",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "getAttribute": {
+                "key": "state",
+                "scope": null
+              },
+              "getTimeSeries": {
+                "key": "state"
+              },
+              "getAlarmStatus": {
+                "severityList": null,
+                "typeList": null
+              },
+              "dataToValue": {
+                "type": "NONE",
+                "compareToValue": true,
+                "dataToValueFunction": "/* Should return integer value */\nreturn data;"
+              }
+            },
+            "valueChange": {
+              "action": "EXECUTE_RPC",
+              "executeRpc": {
+                "method": "setPeriode",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "setAttribute": {
+                "key": "state",
+                "scope": "SERVER_SCOPE"
+              },
+              "putTimeSeries": {
+                "key": "state"
+              },
+              "valueToData": {
+                "type": "VALUE",
+                "constantValue": 0,
+                "valueToDataFunction": "/* Convert input value to RPC parameters or attribute/time-series value */\nreturn value;"
+              }
+            },
+            "disabledState": {
+              "action": "DO_NOTHING",
+              "defaultValue": false,
+              "executeRpc": {
+                "method": "getState",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "getAttribute": {
+                "key": "state",
+                "scope": null
+              },
+              "getTimeSeries": {
+                "key": "state"
+              },
+              "getAlarmStatus": {
+                "severityList": null,
+                "typeList": null
+              },
+              "dataToValue": {
+                "type": "NONE",
+                "compareToValue": true,
+                "dataToValueFunction": "/* Should return boolean value */\nreturn data;"
+              }
+            },
+            "layout": "default",
+            "tickMin": 1,
+            "tickMax": 60,
+            "showTickMarks": true,
+            "tickMarksCount": 60,
+            "valueUnits": "s",
+            "valueDecimals": 0
+          },
+          "enableDataExport": false
+        },
+        "sizeX": 12,
+        "sizeY": 3
+      },
+      "0b8131c9-34a7-4700-9b73-f6a3628565d0": {
+        "id": "0b8131c9-34a7-4700-9b73-f6a3628565d0",
+        "type": "rpc",
+        "typeFullFqn": "system.single_switch",
+        "config": {
+          "title": "Transmissió",
+          "showTitle": false,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "padding": "0px",
+          "datasources": [],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "0ef69912-2a93-43f8-af2e-9f8e89f5a604"
+          },
+          "enableFullscreen": false,
+          "settings": {
+            "initialState": {
+              "action": "EXECUTE_RPC",
+              "defaultValue": false,
+              "executeRpc": {
+                "method": "getTransmissio",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "getAttribute": {
+                "key": "state",
+                "scope": null
+              },
+              "getTimeSeries": {
+                "key": "state"
+              },
+              "getAlarmStatus": {
+                "severityList": null,
+                "typeList": null
+              },
+              "dataToValue": {
+                "type": "NONE",
+                "compareToValue": true,
+                "dataToValueFunction": "/* Should return boolean value */\nreturn data;"
+              }
+            },
+            "onUpdateState": {
+              "action": "EXECUTE_RPC",
+              "executeRpc": {
+                "method": "setTransmissio",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "setAttribute": {
+                "key": "state",
+                "scope": "SERVER_SCOPE"
+              },
+              "putTimeSeries": {
+                "key": "state"
+              },
+              "valueToData": {
+                "type": "CONSTANT",
+                "constantValue": true,
+                "valueToDataFunction": "/* Convert input value to RPC parameters or attribute/time-series value */\nreturn value;"
+              }
+            },
+            "offUpdateState": {
+              "action": "EXECUTE_RPC",
+              "executeRpc": {
+                "method": "setTransmissio",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "setAttribute": {
+                "key": "state",
+                "scope": "SERVER_SCOPE"
+              },
+              "putTimeSeries": {
+                "key": "state"
+              },
+              "valueToData": {
+                "type": "CONSTANT",
+                "constantValue": false,
+                "valueToDataFunction": "/* Convert input value to RPC parameters or attribute/time-series value */\nreturn value;"
+              }
+            },
+            "disabledState": {
+              "action": "DO_NOTHING",
+              "defaultValue": false,
+              "executeRpc": {
+                "method": "getState",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "getAttribute": {
+                "key": "state",
+                "scope": null
+              },
+              "getTimeSeries": {
+                "key": "state"
+              },
+              "getAlarmStatus": {
+                "severityList": null,
+                "typeList": null
+              },
+              "dataToValue": {
+                "type": "NONE",
+                "compareToValue": true,
+                "dataToValueFunction": "/* Should return boolean value */\nreturn data;"
+              }
+            },
+            "layout": "right",
+            "showLabel": true,
+            "label": "Transmissió",
+            "showIcon": false,
+            "showOnLabel": true,
+            "onLabel": "En execució",
+            "showOffLabel": true,
+            "offLabel": "Pausat"
+          },
+          "enableDataExport": false
+        },
+        "sizeX": 12,
+        "sizeY": 3
+      },
+      "f80cf854-4c6d-45d5-9dda-1aa8f45d8391": {
+        "id": "f80cf854-4c6d-45d5-9dda-1aa8f45d8391",
+        "type": "rpc",
+        "typeFullFqn": "system.value_stepper",
+        "config": {
+          "title": "T mínima (°C)",
+          "showTitle": true,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "padding": "0px",
+          "datasources": [],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "0ef69912-2a93-43f8-af2e-9f8e89f5a604"
+          },
+          "enableFullscreen": false,
+          "settings": {
+            "initialState": {
+              "action": "EXECUTE_RPC",
+              "defaultValue": -20,
+              "executeRpc": {
+                "method": "getTMin",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "getAttribute": {
+                "key": "state",
+                "scope": null
+              },
+              "getTimeSeries": {
+                "key": "state"
+              },
+              "getAlarmStatus": {
+                "severityList": null,
+                "typeList": null
+              },
+              "dataToValue": {
+                "type": "NONE",
+                "compareToValue": true,
+                "dataToValueFunction": "/* Should return integer value */\nreturn data;"
+              }
+            },
+            "leftButtonClick": {
+              "action": "EXECUTE_RPC",
+              "executeRpc": {
+                "method": "setTMin",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "setAttribute": {
+                "key": "state",
+                "scope": "SERVER_SCOPE"
+              },
+              "putTimeSeries": {
+                "key": "state"
+              },
+              "valueToData": {
+                "type": "VALUE",
+                "constantValue": 0,
+                "valueToDataFunction": "/* Convert input value to RPC parameters or attribute/time-series value */\nreturn value;"
+              }
+            },
+            "rightButtonClick": {
+              "action": "EXECUTE_RPC",
+              "executeRpc": {
+                "method": "setTMin",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "setAttribute": {
+                "key": "state",
+                "scope": "SERVER_SCOPE"
+              },
+              "putTimeSeries": {
+                "key": "state"
+              },
+              "valueToData": {
+                "type": "VALUE",
+                "constantValue": 0,
+                "valueToDataFunction": "/* Convert input value to RPC parameters or attribute/time-series value */\nreturn value;"
+              }
+            },
+            "disabledState": {
+              "action": "DO_NOTHING",
+              "defaultValue": false,
+              "executeRpc": {
+                "method": "getState",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "getAttribute": {
+                "key": "state",
+                "scope": null
+              },
+              "getTimeSeries": {
+                "key": "state"
+              },
+              "getAlarmStatus": {
+                "severityList": null,
+                "typeList": null
+              },
+              "dataToValue": {
+                "type": "NONE",
+                "compareToValue": true,
+                "dataToValueFunction": "/* Should return boolean value */\nreturn data;"
+              }
+            },
+            "appearance": {
+              "type": "simplified",
+              "autoScale": true,
+              "minValueRange": -20,
+              "maxValueRange": 60,
+              "valueStep": 0.5,
+              "showValueBox": true,
+              "valueUnits": "°C",
+              "valueDecimals": 1,
+              "valueFont": {
+                "family": "Roboto",
+                "weight": "500",
+                "style": "normal",
+                "size": 16,
+                "sizeUnit": "px",
+                "lineHeight": "24px"
+              },
+              "valueColor": "#000",
+              "valueBoxBackground": "rgba(0, 0, 0, 0.12)",
+              "showBorder": true,
+              "borderWidth": 1,
+              "borderColor": "#00695C"
+            }
+          },
+          "enableDataExport": false
+        },
+        "sizeX": 6,
+        "sizeY": 3
+      },
+      "e1ac88ec-1598-452c-8738-fa9e68fc4064": {
+        "id": "e1ac88ec-1598-452c-8738-fa9e68fc4064",
+        "type": "rpc",
+        "typeFullFqn": "system.value_stepper",
+        "config": {
+          "title": "T màxima (°C)",
+          "showTitle": true,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "padding": "0px",
+          "datasources": [],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "0ef69912-2a93-43f8-af2e-9f8e89f5a604"
+          },
+          "enableFullscreen": false,
+          "settings": {
+            "initialState": {
+              "action": "EXECUTE_RPC",
+              "defaultValue": -20,
+              "executeRpc": {
+                "method": "getTMax",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "getAttribute": {
+                "key": "state",
+                "scope": null
+              },
+              "getTimeSeries": {
+                "key": "state"
+              },
+              "getAlarmStatus": {
+                "severityList": null,
+                "typeList": null
+              },
+              "dataToValue": {
+                "type": "NONE",
+                "compareToValue": true,
+                "dataToValueFunction": "/* Should return integer value */\nreturn data;"
+              }
+            },
+            "leftButtonClick": {
+              "action": "EXECUTE_RPC",
+              "executeRpc": {
+                "method": "setTMax",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "setAttribute": {
+                "key": "state",
+                "scope": "SERVER_SCOPE"
+              },
+              "putTimeSeries": {
+                "key": "state"
+              },
+              "valueToData": {
+                "type": "VALUE",
+                "constantValue": 0,
+                "valueToDataFunction": "/* Convert input value to RPC parameters or attribute/time-series value */\nreturn value;"
+              }
+            },
+            "rightButtonClick": {
+              "action": "EXECUTE_RPC",
+              "executeRpc": {
+                "method": "setTMax",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "setAttribute": {
+                "key": "state",
+                "scope": "SERVER_SCOPE"
+              },
+              "putTimeSeries": {
+                "key": "state"
+              },
+              "valueToData": {
+                "type": "VALUE",
+                "constantValue": 0,
+                "valueToDataFunction": "/* Convert input value to RPC parameters or attribute/time-series value */\nreturn value;"
+              }
+            },
+            "disabledState": {
+              "action": "DO_NOTHING",
+              "defaultValue": false,
+              "executeRpc": {
+                "method": "getState",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "getAttribute": {
+                "key": "state",
+                "scope": null
+              },
+              "getTimeSeries": {
+                "key": "state"
+              },
+              "getAlarmStatus": {
+                "severityList": null,
+                "typeList": null
+              },
+              "dataToValue": {
+                "type": "NONE",
+                "compareToValue": true,
+                "dataToValueFunction": "/* Should return boolean value */\nreturn data;"
+              }
+            },
+            "appearance": {
+              "type": "simplified",
+              "autoScale": true,
+              "minValueRange": -20,
+              "maxValueRange": 60,
+              "valueStep": 0.5,
+              "showValueBox": true,
+              "valueUnits": "°C",
+              "valueDecimals": 1,
+              "valueFont": {
+                "family": "Roboto",
+                "weight": "500",
+                "style": "normal",
+                "size": 16,
+                "sizeUnit": "px",
+                "lineHeight": "24px"
+              },
+              "valueColor": "#000",
+              "valueBoxBackground": "rgba(0, 0, 0, 0.12)",
+              "showBorder": true,
+              "borderWidth": 1,
+              "borderColor": "#00695C"
+            }
+          },
+          "enableDataExport": false
+        },
+        "sizeX": 6,
+        "sizeY": 3
+      },
+      "7ff31089-7e3e-4d0b-bb0a-7c823d2f984d": {
+        "id": "7ff31089-7e3e-4d0b-bb0a-7c823d2f984d",
+        "type": "rpc",
+        "typeFullFqn": "system.value_stepper",
+        "config": {
+          "title": "H mínima (%)",
+          "showTitle": true,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "padding": "0px",
+          "datasources": [],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "0ef69912-2a93-43f8-af2e-9f8e89f5a604"
+          },
+          "enableFullscreen": false,
+          "settings": {
+            "initialState": {
+              "action": "EXECUTE_RPC",
+              "defaultValue": 0,
+              "executeRpc": {
+                "method": "getHMin",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "getAttribute": {
+                "key": "state",
+                "scope": null
+              },
+              "getTimeSeries": {
+                "key": "state"
+              },
+              "getAlarmStatus": {
+                "severityList": null,
+                "typeList": null
+              },
+              "dataToValue": {
+                "type": "NONE",
+                "compareToValue": true,
+                "dataToValueFunction": "/* Should return integer value */\nreturn data;"
+              }
+            },
+            "leftButtonClick": {
+              "action": "EXECUTE_RPC",
+              "executeRpc": {
+                "method": "setHMin",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "setAttribute": {
+                "key": "state",
+                "scope": "SERVER_SCOPE"
+              },
+              "putTimeSeries": {
+                "key": "state"
+              },
+              "valueToData": {
+                "type": "VALUE",
+                "constantValue": 0,
+                "valueToDataFunction": "/* Convert input value to RPC parameters or attribute/time-series value */\nreturn value;"
+              }
+            },
+            "rightButtonClick": {
+              "action": "EXECUTE_RPC",
+              "executeRpc": {
+                "method": "setHMin",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "setAttribute": {
+                "key": "state",
+                "scope": "SERVER_SCOPE"
+              },
+              "putTimeSeries": {
+                "key": "state"
+              },
+              "valueToData": {
+                "type": "VALUE",
+                "constantValue": 0,
+                "valueToDataFunction": "/* Convert input value to RPC parameters or attribute/time-series value */\nreturn value;"
+              }
+            },
+            "disabledState": {
+              "action": "DO_NOTHING",
+              "defaultValue": false,
+              "executeRpc": {
+                "method": "getState",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "getAttribute": {
+                "key": "state",
+                "scope": null
+              },
+              "getTimeSeries": {
+                "key": "state"
+              },
+              "getAlarmStatus": {
+                "severityList": null,
+                "typeList": null
+              },
+              "dataToValue": {
+                "type": "NONE",
+                "compareToValue": true,
+                "dataToValueFunction": "/* Should return boolean value */\nreturn data;"
+              }
+            },
+            "appearance": {
+              "type": "simplified",
+              "autoScale": true,
+              "minValueRange": 0,
+              "maxValueRange": 100,
+              "valueStep": 1,
+              "showValueBox": true,
+              "valueUnits": "%",
+              "valueDecimals": 0,
+              "valueFont": {
+                "family": "Roboto",
+                "weight": "500",
+                "style": "normal",
+                "size": 16,
+                "sizeUnit": "px",
+                "lineHeight": "24px"
+              },
+              "valueColor": "#000",
+              "valueBoxBackground": "rgba(0, 0, 0, 0.12)",
+              "showBorder": true,
+              "borderWidth": 1,
+              "borderColor": "#00695C"
+            }
+          },
+          "enableDataExport": false
+        },
+        "sizeX": 6,
+        "sizeY": 3
+      },
+      "1d079a77-c719-4085-bd52-b6c5d26879df": {
+        "id": "1d079a77-c719-4085-bd52-b6c5d26879df",
+        "type": "rpc",
+        "typeFullFqn": "system.value_stepper",
+        "config": {
+          "title": "H màxima (%)",
+          "showTitle": true,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "padding": "0px",
+          "datasources": [],
+          "targetDevice": {
+            "type": "entity",
+            "entityAliasId": "0ef69912-2a93-43f8-af2e-9f8e89f5a604"
+          },
+          "enableFullscreen": false,
+          "settings": {
+            "initialState": {
+              "action": "EXECUTE_RPC",
+              "defaultValue": 0,
+              "executeRpc": {
+                "method": "getHMax",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "getAttribute": {
+                "key": "state",
+                "scope": null
+              },
+              "getTimeSeries": {
+                "key": "state"
+              },
+              "getAlarmStatus": {
+                "severityList": null,
+                "typeList": null
+              },
+              "dataToValue": {
+                "type": "NONE",
+                "compareToValue": true,
+                "dataToValueFunction": "/* Should return integer value */\nreturn data;"
+              }
+            },
+            "leftButtonClick": {
+              "action": "EXECUTE_RPC",
+              "executeRpc": {
+                "method": "setHMax",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "setAttribute": {
+                "key": "state",
+                "scope": "SERVER_SCOPE"
+              },
+              "putTimeSeries": {
+                "key": "state"
+              },
+              "valueToData": {
+                "type": "VALUE",
+                "constantValue": 0,
+                "valueToDataFunction": "/* Convert input value to RPC parameters or attribute/time-series value */\nreturn value;"
+              }
+            },
+            "rightButtonClick": {
+              "action": "EXECUTE_RPC",
+              "executeRpc": {
+                "method": "setHMax",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "setAttribute": {
+                "key": "state",
+                "scope": "SERVER_SCOPE"
+              },
+              "putTimeSeries": {
+                "key": "state"
+              },
+              "valueToData": {
+                "type": "VALUE",
+                "constantValue": 0,
+                "valueToDataFunction": "/* Convert input value to RPC parameters or attribute/time-series value */\nreturn value;"
+              }
+            },
+            "disabledState": {
+              "action": "DO_NOTHING",
+              "defaultValue": false,
+              "executeRpc": {
+                "method": "getState",
+                "requestTimeout": 5000,
+                "requestPersistent": false,
+                "persistentPollingInterval": 1000
+              },
+              "getAttribute": {
+                "key": "state",
+                "scope": null
+              },
+              "getTimeSeries": {
+                "key": "state"
+              },
+              "getAlarmStatus": {
+                "severityList": null,
+                "typeList": null
+              },
+              "dataToValue": {
+                "type": "NONE",
+                "compareToValue": true,
+                "dataToValueFunction": "/* Should return boolean value */\nreturn data;"
+              }
+            },
+            "appearance": {
+              "type": "simplified",
+              "autoScale": true,
+              "minValueRange": 0,
+              "maxValueRange": 100,
+              "valueStep": 1,
+              "showValueBox": true,
+              "valueUnits": "%",
+              "valueDecimals": 0,
+              "valueFont": {
+                "family": "Roboto",
+                "weight": "500",
+                "style": "normal",
+                "size": 16,
+                "sizeUnit": "px",
+                "lineHeight": "24px"
+              },
+              "valueColor": "#000",
+              "valueBoxBackground": "rgba(0, 0, 0, 0.12)",
+              "showBorder": true,
+              "borderWidth": 1,
+              "borderColor": "#00695C"
+            }
+          },
+          "enableDataExport": false
+        },
+        "sizeX": 6,
+        "sizeY": 3
+      },
+      "101f6bf9-ace4-417e-9583-78b4fe23d433": {
+        "id": "101f6bf9-ace4-417e-9583-78b4fe23d433",
+        "type": "latest",
+        "typeFullFqn": "system.cards.value_card",
+        "config": {
+          "title": "Estat d'alarma Humitat",
+          "showTitle": false,
+          "configMode": "basic",
+          "dropShadow": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "entityAliasId": "9e231131-17b0-49c6-923c-10f25e0daa6f",
+              "dataKeys": [
+                {
+                  "name": "alarma_humitat",
+                  "type": "timeseries",
+                  "label": "Estat d'alarma Humitat",
+                  "color": "#2196f3",
+                  "settings": {},
+                  "usePostProcessing": true,
+                  "postFuncBody": "return (value == 1 || value === '1') ? 'ALARMA' : 'Normal';"
+                }
+              ]
+            }
+          ],
+          "enableFullscreen": false,
+          "settings": {
+            "layout": "square",
+            "showLabel": true,
+            "showIcon": true,
+            "showDate": false,
+            "icon": "warning",
+            "iconSize": 24,
+            "iconSizeUnit": "px",
+            "iconColor": {
+              "type": "function",
+              "color": "var(--tb-primary-500)",
+              "colorFunction": "return (String(value).toLowerCase().includes('alarm') || value == 1 || value === true) ? '#F44336' : '#4CAF50';"
+            },
+            "valueColor": {
+              "type": "function",
+              "color": "rgba(0, 0, 0, 0.87)",
+              "colorFunction": "return (String(value).toLowerCase().includes('alarm') || value == 1 || value === true) ? '#F44336' : '#4CAF50';"
+            }
+          },
+          "enableDataExport": false
+        },
+        "sizeX": 5,
+        "sizeY": 3
+      }
+    },
+    "states": {
+      "default": {
+        "name": "P5",
+        "root": true,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "b05b1583-612f-4fbb-8b7a-be5cc4a9c18e": {
+                "sizeX": 5,
+                "sizeY": 3,
+                "row": 0,
+                "col": 0
+              },
+              "23d63687-750b-4bac-a458-dda77364a626": {
+                "sizeX": 5,
+                "sizeY": 3,
+                "row": 0,
+                "col": 5
+              },
+              "5a8b8bad-0713-48bc-a4f5-8bc09188b300": {
+                "sizeX": 5,
+                "sizeY": 3,
+                "row": 0,
+                "col": 10
+              },
+              "b97e2218-9363-427f-8f7f-8a26148c13dc": {
+                "sizeX": 4,
+                "sizeY": 3,
+                "row": 0,
+                "col": 20
+              },
+              "a065f180-17e4-4973-9420-1e804716470e": {
+                "sizeX": 13,
+                "sizeY": 7,
+                "row": 3,
+                "col": 0
+              },
+              "82f20ce1-828e-4fbc-b1ae-7eae50673eaa": {
+                "sizeX": 11,
+                "sizeY": 7,
+                "row": 3,
+                "col": 13
+              },
+              "c5aefd3f-b2f1-4649-9dfd-9adefad2a171": {
+                "sizeX": 24,
+                "sizeY": 7,
+                "row": 10,
+                "col": 0
+              },
+              "1b5a4ad8-1290-4bad-a09d-1daffa6f8caa": {
+                "sizeX": 24,
+                "sizeY": 8,
+                "row": 17,
+                "col": 0
+              },
+              "0cf94823-8cb8-43e1-87eb-4616fac7f30a": {
+                "sizeX": 24,
+                "sizeY": 7,
+                "row": 25,
+                "col": 0
+              },
+              "0dfa7fc3-2ef0-415e-ba66-b45c3a533cbb": {
+                "sizeX": 12,
+                "sizeY": 3,
+                "row": 32,
+                "col": 0
+              },
+              "0b8131c9-34a7-4700-9b73-f6a3628565d0": {
+                "sizeX": 12,
+                "sizeY": 3,
+                "row": 32,
+                "col": 12
+              },
+              "f80cf854-4c6d-45d5-9dda-1aa8f45d8391": {
+                "sizeX": 6,
+                "sizeY": 3,
+                "row": 35,
+                "col": 0
+              },
+              "e1ac88ec-1598-452c-8738-fa9e68fc4064": {
+                "sizeX": 6,
+                "sizeY": 3,
+                "row": 35,
+                "col": 6
+              },
+              "7ff31089-7e3e-4d0b-bb0a-7c823d2f984d": {
+                "sizeX": 6,
+                "sizeY": 3,
+                "row": 35,
+                "col": 12
+              },
+              "1d079a77-c719-4085-bd52-b6c5d26879df": {
+                "sizeX": 6,
+                "sizeY": 3,
+                "row": 35,
+                "col": 18
+              },
+              "101f6bf9-ace4-417e-9583-78b4fe23d433": {
+                "sizeX": 5,
+                "sizeY": 3,
+                "row": 0,
+                "col": 15
+              }
+            },
+            "gridSettings": {
+              "layoutType": "default",
+              "backgroundColor": "#eeeeee",
+              "columns": 24,
+              "margin": 10,
+              "outerMargin": true,
+              "backgroundSizeMode": "100%"
+            }
+          }
+        }
+      }
+    },
+    "timewindow": {
+      "selectedTab": 0,
+      "realtime": {
+        "realtimeType": 0,
+        "timewindowMs": 3600000
+      },
+      "aggregation": {
+        "type": "NONE",
+        "limit": 50000
+      }
+    },
+    "settings": {
+      "stateControllerId": "entity",
+      "showTitle": false,
+      "showDashboardsSelect": true,
+      "showEntitiesSelect": true,
+      "showDashboardTimewindow": false,
+      "showDashboardExport": true,
+      "toolbarAlwaysOpen": true,
+      "dashboardCss": "tb-value-card-widget,\n[id*=\"b05b1583\"],\n[id*=\"23d63687\"],\n[id*=\"5a8b8bad\"],\n[id*=\"101f6bf9\"],\n[id*=\"b97e2218\"] {\n  font-size: 30px !important;\n}\n\ntb-value-card-widget [class*=\"label\"],\n[id*=\"b05b1583\"] [class*=\"label\"],\n[id*=\"23d63687\"] [class*=\"label\"],\n[id*=\"5a8b8bad\"] [class*=\"label\"],\n[id*=\"101f6bf9\"] [class*=\"label\"],\n[id*=\"b97e2218\"] [class*=\"label\"] {\n  font-size: 30px !important;\n  font-weight: 600 !important;\n  line-height: 1.3 !important;\n}\n\ntb-value-card-widget [class*=\"value\"],\n[id*=\"b05b1583\"] [class*=\"value\"],\n[id*=\"23d63687\"] [class*=\"value\"],\n[id*=\"5a8b8bad\"] [class*=\"value\"],\n[id*=\"101f6bf9\"] [class*=\"value\"],\n[id*=\"b97e2218\"] [class*=\"value\"] {\n  font-size: 48px !important;\n  font-weight: 700 !important;\n  line-height: 1.2 !important;\n}\n\ntb-value-card-widget [class*=\"unit\"],\n[id*=\"b05b1583\"] [class*=\"unit\"],\n[id*=\"23d63687\"] [class*=\"unit\"],\n[id*=\"5a8b8bad\"] [class*=\"unit\"],\n[id*=\"101f6bf9\"] [class*=\"unit\"],\n[id*=\"b97e2218\"] [class*=\"unit\"] {\n  font-size: 30px !important;\n}\n\ntb-value-card-widget mat-icon,\ntb-value-card-widget .mat-icon,\ntb-value-card-widget tb-icon {\n  font-size: 40px !important;\n  width: 40px !important;\n  height: 40px !important;\n}\n\ntb-slider-widget .tb-widget-title,\ntb-switch-widget .tb-widget-title,\ntb-value-stepper-widget .tb-widget-title,\ntb-label-value-card-widget .tb-widget-title,\n[id*=\"0dfa7fc3\"] .tb-widget-title,\n[id*=\"0b8131c9\"] .tb-widget-title,\n[id*=\"f80cf854\"] .tb-widget-title,\n[id*=\"e1ac88ec\"] .tb-widget-title,\n[id*=\"7ff31089\"] .tb-widget-title,\n[id*=\"1d079a77\"] .tb-widget-title {\n  font-size: 13px !important;\n}\n\ntb-slider-widget [class*=\"value\"],\ntb-slider-widget [class*=\"label\"],\n[id*=\"0dfa7fc3\"] [class*=\"value\"],\n[id*=\"0dfa7fc3\"] [class*=\"label\"] {\n  font-size: 13px !important;\n}\n\ntb-switch-widget [class*=\"label\"],\n[id*=\"0b8131c9\"] [class*=\"label\"] {\n  font-size: 13px !important;\n}\n\ntb-value-stepper-widget [class*=\"value\"],\n[id*=\"f80cf854\"] [class*=\"value\"],\n[id*=\"e1ac88ec\"] [class*=\"value\"],\n[id*=\"7ff31089\"] [class*=\"value\"],\n[id*=\"1d079a77\"] [class*=\"value\"] {\n  font-size: 16px !important;\n}\n\ntb-value-stepper-widget [class*=\"unit\"],\n[id*=\"f80cf854\"] [class*=\"unit\"],\n[id*=\"e1ac88ec\"] [class*=\"unit\"],\n[id*=\"7ff31089\"] [class*=\"unit\"],\n[id*=\"1d079a77\"] [class*=\"unit\"] {\n  font-size: 13px !important;\n}"
+    },
+    "additionalInfo": {
+      "aiUpdated": true,
+      "aiUpdateTs": 1795979231384,
+      "aiUpdatedBy": [
+        "AI Assistant"
+      ]
+    }
+  },
+  "resources": []
+}
